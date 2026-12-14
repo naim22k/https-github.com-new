@@ -3,13 +3,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discover Yourself</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
 body {
     background: linear-gradient(135deg, #09090f, #24143d);
     color: white;
@@ -18,109 +14,72 @@ body {
     place-items: center;
     min-height: 100vh;
     margin: 0;
-    padding: 20px;
 }
 .card {
     background: #181825;
-    padding: 35px;
+    padding: 30px;
     border-radius: 24px;
-    width: 100%;
+    width: 80%;
     max-width: 420px;
-    text-align: center;
-    box-shadow: 0 0 40px #7c3aed33;
+    box-shadow: 0 0 40px #7c3aed44;
 }
 h1 {
     color: #a78bfa;
+    text-align: center;
 }
 input, select, button {
+    box-sizing: border-box;
     width: 100%;
-    padding: 14px;
+    padding: 12px;
     margin: 10px 0;
-    border: none;
     border-radius: 10px;
-    font-size: 16px;
+    border: none;
 }
 button {
     background: #7c3aed;
     color: white;
     cursor: pointer;
 }
-small {
-    color: #aaa;
+input[type="checkbox"] {
+    width: auto;
 }
 </style>
 </head>
-
 <body>
-
 <div class="card">
-    <h1>Discover Yourself</h1>
-    <p id="progress">Personality Experience</p>
-    <h2 id="question">Ready to discover yourself?</h2>
-    <div id="answer"></div>
-    <button id="next" onclick="nextQuestion()">Start Test</button>
-    <small>Just for fun. Answers stay on your device unless you choose to share them.</small>
+<h1>Discover Yourself</h1>
+<p>A fun personality questionnaire.</p>
+
+<form action="https://formspree.io/f/mvkrrkgl" method="POST">
+
+<label>What is your first name?</label>
+<input name="name" type="text">
+
+<label>What is your favorite color?</label>
+<input name="color" type="text">
+
+<label>What is your dream destination?</label>
+<input name="destination" type="text">
+
+<label>When is your birthday? (Optional)</label>
+<input name="birthday" type="date">
+
+<label>What is your favorite hobby?</label>
+<input name="hobby" type="text">
+
+<label>Describe yourself in three words.</label>
+<input name="personality" type="text">
+
+<p>This quiz is just for fun. Your answers will be sent to Oussama by email if you agree to share them.</p>
+
+<label>
+<input type="checkbox" name="consent" value="yes" required>
+I agree to share my answers with Oussama.
+</label>
+
+<button type="submit">Submit Answers</button>
+
+</form>
 </div>
-
-<script>
-const questions = [
-    "What is your first name?",
-    "What is your favorite color?",
-    "When is your birthday? (Optional)",
-    "What is your dream destination?",
-    "Are you introverted or extroverted?"
-];
-
-let step = -1;
-let answers = [];
-
-function nextQuestion() {
-    const field = document.getElementById("field");
-
-    if (field) {
-        answers.push(field.value);
-    }
-
-    step++;
-
-    if (step < questions.length) {
-        document.getElementById("progress").textContent =
-            "Question " + (step + 1) + " / " + questions.length;
-
-        document.getElementById("question").textContent =
-            questions[step];
-
-        document.getElementById("answer").innerHTML =
-            step === 2
-            ? '<input id="field" type="date">'
-            : '<input id="field" placeholder="Your answer">';
-
-        document.getElementById("next").textContent = "Continue";
-    } else {
-        document.getElementById("progress").textContent = "Completed";
-        document.getElementById("question").textContent =
-            "You are unique!";
-        document.getElementById("answer").textContent =
-            "Thank you for completing the experience.";
-        document.getElementById("next").textContent = "Share my answers";
-        document.getElementById("next").onclick = shareAnswers;
-    }
-}
-
-async function shareAnswers() {
-    const text = questions.map((q, i) =>
-        q + ": " + (answers[i] || "Skipped")
-    ).join("\n");
-
-    if (navigator.share) {
-        try {
-            await navigator.share({text});
-        } catch (error) {}
-    } else {
-        prompt("Copy your answers to share them:", text);
-    }
-}
-</script>
-
 </body>
 </html>
